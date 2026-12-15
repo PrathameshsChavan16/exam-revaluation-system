@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ERS | Exam Revaluation System</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <!-- LEFT PANEL -->
+        <section class="visual-panel">
+
+            <div class="purple-orb orb-one"></div>
+            <div class="purple-orb orb-two"></div>
+            <div class="purple-orb orb-three"></div>
+
+            <div class="visual-overlay"></div>
+
+            <!-- Logo -->
+            <a class="brand" href="index.html" aria-label="ERS home">
+                <div class="brand-icon">✦</div>
+
+                <div class="brand-name">
+                    <h2>ERS</h2>
+                    <span>EXAM REVALUATION SYSTEM</span>
+                </div>
+            </a>
+
+            <!-- Welcome Content -->
+            <div class="visual-content">
+
+                <span class="tagline">YOUR ACADEMIC JOURNEY</span>
+
+                <h1>
+                    Your Results.<br>
+                    Your <span>Future.</span>
+                </h1>
+
+                <p>
+                    A smarter way to manage examination
+                    revaluation. Simple, secure, and accessible.
+                </p>
+
+                <div class="purple-line"></div>
+
+                <div class="portal-status">
+                    <span class="status-dot"></span>
+                    Student Examination Portal
+                </div>
+
+            </div>
+
+            <div class="slide-indicators">
+                <span class="indicator active"></span>
+                <span class="indicator"></span>
+                <span class="indicator"></span>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT PANEL -->
+        <section class="form-panel">
+
+            <div class="form-content">
+
+                <div class="welcome-icon">✦</div>
+
+                <h2>Welcome Back</h2>
+
+                <p class="subtitle">
+                    Sign in to access your account
+                </p>
+
+                <p id="authModeNotice" class="auth-mode-notice" role="note" hidden></p>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm">
+
+                    <!-- EMAIL -->
+                    <div class="input-group">
+
+                        <label for="email" id="emailLabel">
+                            Student Email
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">✉</span>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter your email address"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="input-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">♙</span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+                                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.4 10.4 0 0 0 4-.8"></path>
+                                </svg>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD HELP -->
+                    <div class="form-options">
+                        <button
+                            type="button"
+                            class="forgot-button"
+                            id="forgotPassword"
+                        >
+                            Forgot password?
+                        </button>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+                    <button
+                        type="submit"
+                        class="login-button"
+                        id="loginButton"
+                    >
+                        <span id="loginButtonText">
+                            Sign In as Student
+                        </span>
+
+                        <span class="arrow">→</span>
+                    </button>
+
+                    <p
+                        id="message"
+                        class="message"
+                        role="alert"
+                        aria-live="assertive"
+                    ></p>
+                    <a class="continue-application" id="continueApplication" href="apply.html" hidden>
+                        Continue to revaluation application
+                    </a>
+                    <button type="button" class="logout-button" id="logoutButton" hidden>
+                        Sign out
+                    </button>
+                    <div class="verify-banner" id="verifyBanner" hidden>
+                        <span>Verify your email to apply. Enter the 6-digit code we emailed you (check spam too), or open the link in that email.</span>
+                        <div class="verify-row">
+                            <input type="text" id="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" aria-label="Verification code">
+                            <button type="button" id="verifyEmailCode">Verify</button>
+                            <button type="button" id="resendVerification">Resend code</button>
+                        </div>
+                        <p class="verify-message" id="verifyMessage" aria-live="polite"></p>
+                    </div>
+                    <section class="my-applications" id="myApplications" hidden aria-live="polite">
+                        <h3>My revaluation applications</h3>
+                        <ul id="myApplicationList"></ul>
+                    </section>
+
+                </form>
+
+                <div class="top-register">
+                    <span>Don't have an account?</span>
+
+                    <button
+                        type="button"
+                        class="register-top-button"
+                        id="topRegister"
+                    >
+                        Create Account
+                    </button>
+                </div>
+                <p class="admin-portal-link">
+                    <a href="admin-login.html">Admin &amp; exam staff portal</a>
+                </p>
+
+                <!-- DIVIDER -->
+                <div class="divider">
+                    <span></span>
+                    <p>SECURE ACCESS</p>
+                    <span></span>
+                </div>
+
+
+                <!-- SECURITY MESSAGE -->
+                <div class="security-note">
+
+                    <span class="security-icon">◇</span>
+
+                    <p>
+                        Your academic information deserves
+                        <br>
+                        privacy and protection.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <footer class="form-footer">
+                © 2026 Exam Revaluation System
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="api-client.js"></script>
+    <script src="login.js"></script>
+
+</body>
+</html>

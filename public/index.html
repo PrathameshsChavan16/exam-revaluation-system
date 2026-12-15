@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exam Revaluation System — submit and track revaluation requests through a clear, transparent process.">
+  <title>Exam Revaluation System | Home</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <div class="page-glow page-glow-one" aria-hidden="true"></div>
+  <div class="page-glow page-glow-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Exam Revaluation System home">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span class="brand-copy"><strong>Exam Revaluation</strong><small>Student Services Portal</small></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#quick-access">Quick access</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#notices">Notices</a></li>
+        <li><a href="#guidelines">Guidelines</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a class="nav-login" id="navLogin" href="login.html">Login <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-video-frame" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+          <source src="hero-video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-overlay"></div>
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> A practical student process</div>
+        <h1>Your results matter.<br><span>Get clarity with confidence.</span></h1>
+        <p class="hero-description">
+          A central place for students to learn about revaluation notices, submit requests,
+          and follow application updates. Designed to make the process easier to understand
+          from application to final review.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" id="heroPrimary" href="login.html">Student sign in <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" id="heroSecondary" href="register.html">Create an account</a>
+        </div>
+        <div class="trust-note"><span aria-hidden="true">✓</span> Clear updates <span class="note-divider">·</span> Organised requests <span class="note-divider">·</span> Transparent workflow</div>
+      </div>
+
+      <div class="hero-visual" aria-label="Illustration of an exam review application">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="review-card">
+          <div class="review-card-top">
+            <div class="mini-icon">✓</div>
+            <div><strong>Application overview</strong><small>Example interface preview</small></div>
+            <span class="more-dots" aria-hidden="true">•••</span>
+          </div>
+          <div class="progress-block">
+            <div class="progress-heading"><span>Review progress</span><strong>In progress</strong></div>
+            <div class="progress-track"><span></span></div>
+            <div class="progress-labels"><span>Submitted</span><span>Review</span><span>Result</span></div>
+          </div>
+          <div class="review-row"><span class="row-icon purple">▤</span><span><strong>Application details</strong><small>Request information</small></span><span class="row-check">✓</span></div>
+          <div class="review-row"><span class="row-icon gold">◷</span><span><strong>Status tracking</strong><small>Follow each update</small></span><span class="row-arrow">↗</span></div>
+          <div class="review-footer"><span class="pulse-dot"></span> A simple, step-by-step experience</div>
+        </div>
+        <div class="floating-badge badge-top"><span>✦</span> Clear process</div>
+        <div class="floating-badge badge-bottom"><span class="badge-check">✓</span><div><strong>Stay informed</strong><small>Check official notices</small></div></div>
+      </div>
+    </section>
+
+    <section class="benefit-strip container" aria-label="Portal benefits">
+      <article class="benefit-item"><span class="benefit-icon">⌕</span><div><strong>Find notices</strong><p>See application windows and instructions.</p></div></article>
+      <article class="benefit-item"><span class="benefit-icon">▣</span><div><strong>Submit requests</strong><p>Use the portal to start a request.</p></div></article>
+      <article class="benefit-item"><span class="benefit-icon">↻</span><div><strong>Track progress</strong><p>Check updates in one place.</p></div></article>
+    </section>
+
+
+    <section class="section container my-status" id="my-status" hidden aria-labelledby="myStatusTitle">
+      <div class="my-status-head">
+        <div class="my-status-who">
+          <span class="my-avatar" id="myAvatar" aria-hidden="true"></span>
+          <div>
+            <span class="section-kicker">MY ACCOUNT</span>
+            <h2 id="myStatusTitle">Welcome back</h2>
+            <p class="my-status-summary" id="myStatusSummary"></p>
+          </div>
+        </div>
+        <div class="my-status-actions">
+          <a class="button button-primary" href="student-dashboard.html">Open my dashboard <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="apply.html">Apply for revaluation</a>
+          <button class="my-signout" id="mySignOut" type="button">Sign out</button>
+        </div>
+      </div>
+      <p class="my-alert" id="myVerify" hidden>Your email is not verified yet. <a href="student-dashboard.html">Verify now</a> to apply for revaluation.</p>
+      <a class="my-alert my-notice-link" id="myNoticeLink" href="#notices" hidden></a>
+      <h3 class="my-apps-title">My applications</h3>
+      <div class="my-app-grid" id="myAppGrid"></div>
+      <p class="my-empty" id="myEmpty" hidden>You have not applied for revaluation yet. Check the open notices below, then click <strong>Apply for revaluation</strong>.</p>
+    </section>
+
+    <section class="section quick-access-section container" id="quick-access">
+      <div class="section-heading">
+        <div><span class="section-kicker">QUICK ACCESS</span><h2>What would you like to do?</h2></div>
+        <p>Choose a service to continue. Sign in with your student account to apply and track your requests.</p>
+      </div>
+      <div class="quick-access-grid">
+        <a class="quick-card" href="#notices">
+          <span class="quick-icon purple">⌕</span><span class="quick-card-label">01 / INFORMATION</span>
+          <h3>Revaluation notices</h3><p>Review announcements and check the official application window.</p><span class="quick-arrow">Explore notices ↗</span>
+        </a>
+        <a class="quick-card" id="quickApply" href="login.html?next=apply">
+          <span class="quick-icon gold">✎</span><span class="quick-card-label">02 / STUDENT SERVICE</span>
+          <h3>Apply for revaluation</h3><p>Complete a sample application, attach the requested documents, and print a copy.</p><span class="quick-arrow">Open application form ↗</span>
+        </a>
+        <a class="quick-card" id="quickTrack" href="login.html">
+          <span class="quick-icon blue">↻</span><span class="quick-card-label">03 / APPLICATION</span>
+          <h3>Track application</h3><p>Use your account to check the latest application status.</p><span class="quick-arrow" id="quickTrackArrow">Sign in to track ↗</span>
+        </a>
+        <a class="quick-card" href="#guidelines">
+          <span class="quick-icon green">▤</span><span class="quick-card-label">04 / HELP CENTRE</span>
+          <h3>Guidelines & FAQs</h3><p>Understand the general steps and common questions.</p><span class="quick-arrow">Read guidelines ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section container" id="process">
+      <div class="section-heading">
+        <div><span class="section-kicker">THE PROCESS</span><h2>Three steps. One clear journey.</h2></div>
+        <p>Understand what happens next before you begin your application.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon">▤</div><h3>Read the notice</h3><p>Check the applicable course, subject, eligibility, required documents and official deadline.</p><span class="step-line"></span></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon">✎</div><h3>Submit your request</h3><p>Sign in and complete the application with the details and documents requested by your institution.</p><span class="step-line"></span></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon">✓</div><h3>Follow the status</h3><p>Return to the portal to view updates as your request moves through the review process.</p><span class="step-line"></span></article>
+      </div>
+    </section>
+
+
+    <section class="section timeline-section container" id="application-status">
+      <div class="section-heading">
+        <div><span class="section-kicker">APPLICATION JOURNEY</span><h2>Know what happens next</h2></div>
+        <p>This is an illustrative workflow. The institution's approved process and actual status names must take priority.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-step"><span class="timeline-number">01</span><div><h3>Request submitted</h3><p>The student submits the form and required details.</p></div></article>
+        <article class="timeline-step"><span class="timeline-number">02</span><div><h3>Verification</h3><p>Authorised staff check the request and supporting information.</p></div></article>
+        <article class="timeline-step"><span class="timeline-number">03</span><div><h3>Faculty review</h3><p>The request is routed for review according to institutional procedure.</p></div></article>
+        <article class="timeline-step"><span class="timeline-number">04</span><div><h3>Review completed</h3><p>The authorised team updates the result or final status.</p></div></article>
+        <article class="timeline-step"><span class="timeline-number">05</span><div><h3>Student notified</h3><p>The student checks the final update through the approved channel.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section notices-section" id="notices">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">NOTICE BOARD</span><h2>Important announcements</h2></div>
+          <p>Always follow the latest official notice issued by your college or examination authority.</p>
+        </div>
+        <div class="guideline-callout notice-guidance">
+          <span aria-hidden="true">ⓘ</span>
+          <div>
+            <p><strong>Important notice</strong></p>
+            <ul>
+              <li>Revaluation requests must be submitted within the applicable deadline.</li>
+              <li>Answer papers are reviewed according to the institution's process.</li>
+              <li>Check the official college notice for current dates and result updates.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="notice-panel">
+          <div class="notice-panel-header">
+            <div><span class="live-indicator"></span><strong>Revaluation notices</strong><small>Reference table</small></div>
+            <div class="notice-controls">
+              <label class="search-box"><span aria-hidden="true">⌕</span><input id="noticeSearch" type="search" placeholder="Search course or notice…" aria-label="Search notices"></label>
+              <label class="filter-box"><span class="sr-only">Filter by course</span><select id="courseFilter" aria-label="Filter notices by course"><option value="all">All courses</option><option value="bsc-it">B.Sc. IT</option><option value="b.com">B.Com</option><option value="ba">BA</option><option value="bsc-cs">B.Sc. CS</option><option value="mba">MBA</option><option value="mcom">M.Com</option><option value="btech">B.Tech</option><option value="bca">BCA</option><option value="mca">MCA</option><option value="bba">BBA</option><option value="msc">M.Sc.</option><option value="phd">Ph.D.</option></select></label>
+            </div>
+          </div>
+          <p id="noticeResults" class="sr-only" role="status" aria-live="polite"></p>
+          <div class="notice-table-wrap">
+            <table class="notice-table">
+              <thead><tr><th>Subject</th><th>Sem</th><th>Starting date</th><th>Last date to apply</th><th>Notice</th></tr></thead>
+              <tbody id="noticeRows">
+                <tr data-course="bsc-it"><td><strong>B.Sc. IT</strong></td><td>Sem 4</td><td>15 Aug 2026</td><td>22 Aug 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=0">View / download sample ↗</a></td></tr>
+                <tr data-course="b.com"><td><strong>B.Com</strong></td><td>Sem 6</td><td>18 Aug 2026</td><td>25 Aug 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=1">View / download sample ↗</a></td></tr>
+                <tr data-course="ba"><td><strong>BA</strong></td><td>Sem 2</td><td>20 Aug 2026</td><td>27 Aug 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=2">View / download sample ↗</a></td></tr>
+                <tr data-course="bsc-cs"><td><strong>B.Sc. CS</strong></td><td>Sem 5</td><td>22 Aug 2026</td><td>29 Aug 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=3">View / download sample ↗</a></td></tr>
+                <tr data-course="mba"><td><strong>MBA</strong></td><td>Sem 1</td><td>25 Aug 2026</td><td>01 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=4">View / download sample ↗</a></td></tr>
+                <tr data-course="mcom"><td><strong>M.Com</strong></td><td>Sem 3</td><td>27 Aug 2026</td><td>03 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=5">View / download sample ↗</a></td></tr>
+                <tr data-course="btech"><td><strong>B.Tech</strong></td><td>Sem 2</td><td>01 Sep 2026</td><td>08 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=6">View / download sample ↗</a></td></tr>
+                <tr data-course="bca"><td><strong>BCA</strong></td><td>Sem 6</td><td>03 Sep 2026</td><td>10 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=7">View / download sample ↗</a></td></tr>
+                <tr data-course="mca"><td><strong>MCA</strong></td><td>Sem 4</td><td>05 Sep 2026</td><td>12 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=8">View / download sample ↗</a></td></tr>
+                <tr data-course="bba"><td><strong>BBA</strong></td><td>Sem 5</td><td>08 Sep 2026</td><td>15 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=9">View / download sample ↗</a></td></tr>
+                <tr data-course="msc"><td><strong>M.Sc.</strong></td><td>Sem 1</td><td>10 Sep 2026</td><td>17 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=10">View / download sample ↗</a></td></tr>
+                <tr data-course="phd"><td><strong>Ph.D.</strong></td><td>Sem 3</td><td>12 Sep 2026</td><td>19 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=11">View / download sample ↗</a></td></tr>
+                <tr data-course="bsc-it"><td><strong>B.Sc. IT</strong></td><td>Sem 5</td><td>14 Sep 2026</td><td>21 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=12">View / download sample ↗</a></td></tr>
+                <tr data-course="b.com"><td><strong>B.Com</strong></td><td>Sem 4</td><td>16 Sep 2026</td><td>23 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=13">View / download sample ↗</a></td></tr>
+                <tr data-course="ba"><td><strong>BA</strong></td><td>Sem 6</td><td>18 Sep 2026</td><td>25 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=14">View / download sample ↗</a></td></tr>
+                <tr data-course="bsc-cs"><td><strong>B.Sc. CS</strong></td><td>Sem 2</td><td>20 Sep 2026</td><td>27 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=15">View / download sample ↗</a></td></tr>
+                <tr data-course="mba"><td><strong>MBA</strong></td><td>Sem 3</td><td>22 Sep 2026</td><td>29 Sep 2026</td><td><a class="table-action" href="sample-revaluation-notice.html?notice=16">View / download sample ↗</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="notice-disclaimer"><span aria-hidden="true">ⓘ</span> Notices are published by the examination cell. Open a notice to view, print or download it. Notices marked "Open now" are accepting applications.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section guidelines-section container" id="guidelines">
+      <div class="section-heading">
+        <div><span class="section-kicker">BEFORE YOU APPLY</span><h2>Guidelines & eligibility</h2></div>
+        <p>General reminders before you apply. Always confirm requirements with the current notice.</p>
+      </div>
+      <div class="guidelines-grid">
+        <article class="guideline-card"><span class="guideline-icon">01</span><h3>Confirm eligibility</h3><p>Check whether your course, semester, examination session and subject are covered by the official notice.</p></article>
+        <article class="guideline-card"><span class="guideline-icon">02</span><h3>Keep details ready</h3><p>Use accurate student and examination details. Prepare only the documents specifically requested by your institution.</p></article>
+        <article class="guideline-card"><span class="guideline-icon">03</span><h3>Check the deadline</h3><p>Verify the opening date, closing date, fee and submission instructions from a current official source.</p></article>
+        <article class="guideline-card"><span class="guideline-icon">04</span><h3>Save your reference</h3><p>If the live system provides an application number or receipt, keep it for future status checks.</p></article>
+      </div>
+      <div class="guideline-callout"><span aria-hidden="true">ⓘ</span><p><strong>Important:</strong> Upload clear PDF copies (max 5 MB each). Your documents are visible only to you, the examination cell and your assigned examiner.</p></div>
+    </section>
+
+    <section class="section faq-section container" id="faq">
+      <div class="section-heading">
+        <div><span class="section-kicker">NEED HELP?</span><h2>Frequently asked questions</h2></div>
+        <p>Quick answers to common questions about the revaluation process.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>Where can I find the last date to apply?<span>+</span></summary><p>Check the latest official notice from your college or examination authority. Do not rely on dates from an old notice.</p></details>
+        <details><summary>How can I track my application?<span>+</span></summary><p>Sign in to your account. Under "My revaluation applications" you can see the status, pay a pending fee, withdraw a request that is not yet under review, and see the revised marks. You also receive email updates.</p></details>
+        <details><summary>Does submitting a request guarantee a change in marks?<span>+</span></summary><p>No. A revaluation request starts a review process. Any change depends on the authorised evaluation and institutional rules.</p></details>
+        <details><summary>What documents should I upload?<span>+</span></summary><p>Your student ID card, marksheet and exam hall ticket as PDF files (fee receipt optional). They are uploaded securely with your application.</p></details>
+        <details><summary>How do I pay the revaluation fee?<span>+</span></summary><p>After you submit the application, a secure checkout opens (UPI, card, net banking or wallet through Razorpay). A receipt is shown and emailed to you. If an application is rejected or withdrawn, the fee is marked for refund.</p></details>
+      </div>
+    </section>
+
+
+    <section class="section feedback-section container" id="feedback" aria-labelledby="feedbackTitle">
+      <div class="section-heading">
+        <div><span class="section-kicker">FEEDBACK</span><h2 id="feedbackTitle">Help us improve the portal</h2></div>
+        <p>Tell us what worked well, what was confusing or what went wrong. Your feedback goes directly to the examination cell.</p>
+      </div>
+      <form class="feedback-form" id="feedbackForm" novalidate>
+        <fieldset class="feedback-rating">
+          <legend>How was your experience?</legend>
+          <div class="star-row" role="radiogroup" aria-label="Rating out of 5">
+            <input type="radio" name="rating" id="star5" value="5"><label for="star5" title="Excellent">★</label>
+            <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="Good">★</label>
+            <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="Average">★</label>
+            <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="Poor">★</label>
+            <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="Very poor">★</label>
+          </div>
+          <span class="rating-text" id="ratingText">Choose a rating</span>
+        </fieldset>
+        <div class="feedback-grid">
+          <div>
+            <label for="feedbackCategory">What is it about?</label>
+            <select id="feedbackCategory" required>
+              <option value="">Select a topic</option>
+              <option>Website and design</option>
+              <option>Application process</option>
+              <option>Payment</option>
+              <option>Email and notifications</option>
+              <option>Problem or error</option>
+              <option>Suggestion</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="feedbackName">Your name <small>(optional)</small></label>
+            <input id="feedbackName" maxlength="100" autocomplete="name">
+          </div>
+          <div>
+            <label for="feedbackEmail">Email <small>(optional, if you want a reply)</small></label>
+            <input id="feedbackEmail" type="email" maxlength="254" autocomplete="email">
+          </div>
+          <div class="feedback-full">
+            <label for="feedbackMessage">Your feedback</label>
+            <textarea id="feedbackMessage" minlength="10" maxlength="1000" required placeholder="For example: the payment page was easy to use, but I could not find where to download my receipt."></textarea>
+            <span class="feedback-count" id="feedbackCount">0 / 1000</span>
+          </div>
+          <div class="feedback-trap" aria-hidden="true">
+            <label for="feedbackWebsite">Leave this empty</label>
+            <input id="feedbackWebsite" tabindex="-1" autocomplete="off">
+          </div>
+        </div>
+        <div class="feedback-actions">
+          <button class="button button-primary" type="submit" id="feedbackSubmit">Send feedback <span aria-hidden="true">→</span></button>
+          <p class="feedback-message" id="feedbackMessageBox" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="section contact-section container" id="contact">
+      <div class="contact-panel">
+        <div class="contact-copy">
+          <span class="section-kicker">SUPPORT & CONTACT</span>
+          <h2>Need help with the process?</h2>
+          <p>For official eligibility, deadlines, fees or application issues, contact your college examination section using the contact details published by your institution.</p>
+          <p class="contact-note">Project setup tip: replace this message with verified office hours, an official email address and a phone number only after receiving approval to publish them.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="button button-secondary" href="#notices">Check notices</a>
+          <a class="button button-primary" id="contactPortal" href="login.html">Access portal <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta container">
+      <div><span class="section-kicker">READY TO BEGIN?</span><h2>Everything starts with the right information.</h2><p>Review the official instructions, then access the portal when you are ready.</p></div>
+      <a class="button button-light" id="closingLogin" href="login.html">Go to Login <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">ER</span><span class="brand-copy"><strong>Exam Revaluation</strong><small>Student Services Portal</small></span></a>
+      <div class="footer-links"><a href="#quick-access">Student services</a><a href="#guidelines">Guidelines</a><a href="#faq">FAQs</a><a href="#contact">Support</a><a href="admin-login.html">Admin &amp; staff portal</a></div>
+      <p>Academic support, organised in one place.</p>
+      <span class="footer-copy">© <span id="currentYear"></span> Exam Revaluation System </span>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Exam Staff Panel | Exam Revaluation System</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="index.html"><span class="brand-mark">ER</span><span><strong>Exam Revaluation</strong><small>Staff review workspace</small></span></a>
+    <div class="header-actions"><span id="staffName" class="role-chip">STAFF</span><button id="changePasswordButton" class="header-button" type="button">Change password</button><button id="logoutButton" class="logout-button" type="button">Sign out</button></div>
+  </header>
+  <main class="dashboard">
+    <div class="page-heading"><div><span class="eyebrow">ASSIGNED REVIEW WORK</span><h1>My allocated requests</h1><p class="muted">Open the student's documents, re-check the answer paper and record the revised marks with a short work note.</p></div><button id="refreshButton" class="button" type="button">Refresh assignments</button></div>
+    <div id="defaultPasswordBanner" class="alert-banner" hidden><span><strong>Security:</strong> you are using a temporary password. Please change it.</span><button class="header-button" type="button" data-open-password>Change now</button></div>
+    <div class="info-banner" id="ruleBanner">A change of 10 marks or more is sent to a second examiner (moderation) before it becomes final.</div>
+    <section class="stats-grid" aria-label="Workload summary">
+      <article class="stat-card"><span>Active assignments</span><strong id="activeCount">0</strong></article>
+      <article class="stat-card"><span>Due within 24 hours</span><strong id="dueCount">0</strong></article>
+      <article class="stat-card"><span>Overdue</span><strong id="overdueCount">0</strong></article>
+      <article class="stat-card"><span>Reviewed by me</span><strong id="completedCount">0</strong></article>
+    </section>
+    <section class="panel-card"><div class="panel-head"><h2>Assigned to you</h2><span class="muted" id="targetNote">Review target: within 48 hours after assignment</span></div><div class="table-wrap"><table><thead><tr><th>Application</th><th>Student</th><th>Subject</th><th>Assigned</th><th>Target</th><th>Status</th><th></th></tr></thead><tbody id="assignmentRows"></tbody></table></div><p id="assignmentEmpty" class="empty-state" hidden>No assigned requests yet. The administrator will assign requests to your account.</p></section>
+    <section id="reviewPanel" class="panel-card" hidden>
+      <div class="panel-head"><div><span class="eyebrow" id="reviewEyebrow">MARKS REVIEW</span><h2 id="reviewTitle">Selected application</h2></div><span id="reviewStatus" class="status-badge status-review">In review</span></div>
+      <div id="studentDetails" class="details-grid"></div>
+      <div id="reviewDocuments" class="doc-links" aria-label="Uploaded documents"></div>
+      <p id="moderationNote" class="info-banner" hidden></p>
+      <form id="marksForm" class="action-box">
+        <h3>Record revaluation outcome</h3>
+        <p class="muted" id="marksHelp">Enter the marks after re-checking the answer paper.</p>
+        <div class="details-grid">
+          <div><label for="previousMarks">Original marks</label><input id="previousMarks" type="number" min="0" max="100" step="0.01" required></div>
+          <div><label for="revisedMarks">Revised marks</label><input id="revisedMarks" type="number" min="0" max="100" step="0.01" required></div>
+        </div>
+        <label for="staffRemark">Staff work note</label><textarea id="staffRemark" minlength="5" maxlength="500" placeholder="Briefly note the review completed." required></textarea>
+        <button class="button" type="submit">Save marks</button>
+        <p id="saveMessage" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <dialog id="passwordDialog" class="form-dialog" aria-labelledby="passwordDialogTitle">
+      <form id="passwordForm" method="dialog">
+        <h2 id="passwordDialogTitle">Change password</h2>
+        <label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password" required>
+        <label for="newPassword">New password (min 8 characters)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+        <button class="button" type="submit">Save password</button>
+        <button class="logout-button" type="button" id="cancelPassword">Cancel</button>
+        <p id="passwordMessage" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
+    <p class="footer-note">Only requests assigned to you appear here. Student documents open in a new tab.</p>
+  </main>
+  <script src="api-client.js"></script>
+  <script src="staff-common.js"></script>
+  <script src="staff-panel.js"></script>
+</body>
+</html>

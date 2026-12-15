@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>My Dashboard | Exam Revaluation System</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="student-dashboard.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="index.html"><span class="brand-mark">ER</span><span><strong>Exam Revaluation</strong><small>Student dashboard</small></span></a>
+    <div class="header-actions"><a class="header-home" href="index.html">Home</a><span class="header-avatar" id="headerAvatar" aria-hidden="true">S</span><span id="studentChip" class="role-chip">STUDENT</span><button id="logoutButton" class="logout-button" type="button">Sign out</button></div>
+  </header>
+
+  <main class="dashboard">
+    <div class="page-heading">
+      <div>
+        <span class="eyebrow">MY ACCOUNT</span>
+        <h1 id="welcomeTitle">Welcome</h1>
+        <p class="muted">See your profile, apply for revaluation and track every application from here.</p>
+      </div>
+      <a id="newApplication" class="button" href="apply.html">+ Apply for revaluation</a>
+    </div>
+
+    <p id="pageMessage" class="info-banner" role="status" aria-live="polite" hidden></p>
+
+    <section id="verifyCard" class="alert-banner verify-card" hidden>
+      <div>
+        <strong>Verify your email to apply.</strong>
+        <span>Enter the 6-digit code we emailed to <b id="verifyEmail"></b> (check spam too), or open the link in that email.</span>
+      </div>
+      <div class="verify-row">
+        <input type="text" id="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" aria-label="Verification code">
+        <button type="button" class="button" id="verifyEmailCode">Verify</button>
+        <button type="button" class="logout-button" id="resendVerification">Resend code</button>
+      </div>
+      <p class="verify-message" id="verifyMessage" aria-live="polite"></p>
+    </section>
+
+    <div class="student-top">
+      <section class="panel-card profile-card" aria-labelledby="profileHeading">
+        <div class="profile-head">
+          <span class="avatar" id="avatar" aria-hidden="true">S</span>
+          <div>
+            <h2 id="profileHeading">My profile</h2>
+            <span id="verifiedBadge" class="status-badge status-pending">Email not verified</span>
+            <div class="photo-actions">
+              <label class="table-button" for="photoInput">Upload photo</label>
+              <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+              <button type="button" class="table-button" id="removePhoto" hidden>Remove photo</button>
+            </div>
+            <p class="photo-message" id="photoMessage" aria-live="polite"></p>
+          </div>
+        </div>
+        <div id="profileDetails" class="details-grid"></div>
+      </section>
+
+      <section class="stats-grid student-stats" aria-label="Application summary">
+        <article class="stat-card"><span>Total applications</span><strong id="totalCount">0</strong></article>
+        <article class="stat-card"><span>Awaiting payment</span><strong id="unpaidCount">0</strong></article>
+        <article class="stat-card"><span>Under review</span><strong id="activeCount">0</strong></article>
+        <article class="stat-card"><span>Results declared</span><strong id="completedCount">0</strong></article>
+      </section>
+    </div>
+
+    <section class="panel-card">
+      <div class="panel-head">
+        <h2>My revaluation applications</h2>
+        <button id="refreshButton" class="table-button" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table class="student-table">
+          <thead><tr><th class="hide-sm">Application</th><th>Subject</th><th class="hide-sm">Applied on</th><th class="hide-sm">Fee</th><th>Status</th><th>Result</th><th></th></tr></thead>
+          <tbody id="applicationRows"></tbody>
+        </table>
+      </div>
+      <p id="applicationEmpty" class="empty-state" hidden>You have not applied for revaluation yet. Click <strong>Apply for revaluation</strong> to start.</p>
+    </section>
+
+    <section id="detailPanel" class="panel-card detail-panel" hidden>
+      <div class="panel-head">
+        <div><span class="eyebrow">APPLICATION DETAILS</span><h2 id="detailTitle">Application</h2></div>
+        <span id="detailStatus" class="status-badge status-pending">Status</span>
+      </div>
+      <ol id="timeline" class="timeline" aria-label="Application progress"></ol>
+      <p id="detailNote" class="info-banner" hidden></p>
+      <div id="detailFields" class="details-grid"></div>
+      <h3 class="sub-heading">Uploaded documents</h3>
+      <div id="detailDocuments" class="doc-links" aria-label="Uploaded documents"></div>
+      <div id="detailActions" class="detail-actions"></div>
+    </section>
+
+    <p class="footer-note">Exam Revaluation System · Student services portal · <a href="index.html#feedback">Give feedback</a></p>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="api-client.js"></script>
+  <script src="student-dashboard.js"></script>
+</body>
+</html>

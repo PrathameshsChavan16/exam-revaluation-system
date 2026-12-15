@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard | Exam Revaluation System</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="index.html"><span class="brand-mark">ER</span><span><strong>Exam Revaluation</strong><small>Admin review workspace</small></span></a>
+    <div class="header-actions"><span class="role-chip" id="adminName">ADMIN</span><button id="changePasswordButton" class="header-button" type="button">Change password</button><button id="logoutButton" class="logout-button" type="button">Sign out</button></div>
+  </header>
+  <main class="dashboard">
+    <div class="page-heading"><div><span class="eyebrow">APPLICATION CONTROL</span><h1>Student requests</h1><p class="muted">Verify each paid application, assign an examiner, send large mark changes for moderation, and keep reviews on time.</p></div><button id="refreshButton" class="button" type="button">Refresh requests</button></div>
+    <div id="defaultPasswordBanner" class="alert-banner" hidden><span><strong>Security:</strong> you are still using the initial administrator password. Change it before going live.</span><button class="header-button" type="button" data-open-password>Change now</button></div>
+    <div id="paymentModeBanner" class="info-banner" hidden></div>
+    <section class="stats-grid admin-stats-grid" aria-label="Request and payment summary">
+      <article class="stat-card"><span>All applications</span><strong id="applicationCount">0</strong></article>
+      <article class="stat-card"><span>Awaiting review</span><strong id="pendingCount">0</strong></article>
+      <article class="stat-card"><span>In review</span><strong id="reviewCount">0</strong></article>
+      <article class="stat-card"><span>Awaiting moderation</span><strong id="moderationCount">0</strong></article>
+      <article class="stat-card"><span>Overdue reviews</span><strong id="overdueCount">0</strong></article>
+      <article class="stat-card"><span>Completed</span><strong id="completedCount">0</strong></article>
+      <article class="stat-card"><span>Rejected / withdrawn</span><strong id="rejectedCount">0</strong></article>
+      <article class="stat-card"><span>Paid applications</span><strong id="paymentCount">0</strong></article>
+      <article class="stat-card"><span>Fees collected</span><strong id="paymentTotal">₹0</strong></article>
+    </section>
+    <section class="analytics-grid" aria-label="Academic application analytics">
+      <article class="panel-card analytics-card status-pie-card">
+        <div class="panel-head"><div><span class="eyebrow">REVIEW PROCESS</span><h2>Overall request status</h2></div><span class="analytics-total">All requests</span></div>
+        <p class="analytics-caption">Awaiting review → in review → (moderation) → completed. Rejected and withdrawn requests are shown separately.</p>
+        <div class="pie-chart-layout">
+          <div id="statusPie" class="status-pie" role="img" aria-label="Request status distribution">
+            <div class="status-pie-center"><strong id="statusPieTotal">0</strong><span>requests</span></div>
+          </div>
+          <div id="statusPieLegend" class="pie-legend" role="list" aria-label="Request status breakdown"></div>
+        </div>
+      </article>
+      <article class="panel-card analytics-card">
+        <div class="panel-head"><div><span class="eyebrow">ACADEMIC OVERVIEW</span><h2>Review status by stream</h2></div><span class="analytics-total" id="streamChartTotal">0 applications</span></div>
+        <p class="analytics-caption">All requests grouped by academic stream. Each bar shows the review status mix.</p>
+        <div id="streamChart" class="bar-chart" role="list" aria-label="Applications and review statuses by stream"></div>
+        <div class="chart-legend" aria-label="Review status legend"><span><i class="legend-pending"></i>Awaiting</span><span><i class="legend-review"></i>In review</span><span><i class="legend-moderation"></i>Moderation</span><span><i class="legend-completed"></i>Completed</span><span><i class="legend-rejected"></i>Rejected</span><span><i class="legend-withdrawn"></i>Withdrawn</span></div>
+      </article>
+      <article class="panel-card analytics-card">
+        <div class="panel-head"><div><span class="eyebrow">SEMESTER BREAKDOWN</span><h2>Applications by semester</h2></div></div>
+        <p class="analytics-caption">All requests grouped by semester, across every stream and review status.</p>
+        <div id="semesterChart" class="bar-chart semester-chart" role="list" aria-label="Applications by academic semester"></div>
+      </article>
+    </section>
+    <section class="panel-card">
+      <div class="panel-head"><h2>Applications</h2><div class="toolbar"><input id="searchRequests" type="search" placeholder="Search student or reference" aria-label="Search student or reference"><select id="statusFilter" aria-label="Filter requests"><option value="all">All statuses</option><option value="pending_review">Awaiting review</option><option value="in_review">In review</option><option value="overdue">Overdue</option><option value="awaiting_moderation">Awaiting moderation</option><option value="completed">Completed</option><option value="rejected">Rejected</option><option value="withdrawn">Withdrawn</option></select></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Application</th><th>Student</th><th>Course / subject</th><th>Submitted</th><th>Status</th><th>Records</th></tr></thead><tbody id="requestRows"></tbody></table></div>
+      <p id="tableEmpty" class="empty-state" hidden>No requests match this filter.</p>
+    </section>
+    <section id="requestDetail" class="panel-card" aria-labelledby="detailTitle" hidden>
+      <div class="panel-head"><div><span class="eyebrow">REQUEST DETAILS</span><h2 id="detailTitle">Selected application</h2></div><span id="detailStatus" class="status-badge"></span></div>
+      <div id="detailGrid" class="details-grid"></div>
+      <div id="detailDocuments" class="doc-links" aria-label="Uploaded documents"></div>
+      <p id="existingRemark" class="muted"></p>
+      <ul id="examinerHistory" class="history-list"></ul>
+      <div id="reviewActions" class="workflow-actions" hidden>
+        <div class="action-box"><h3>Approve and assign</h3><label for="assignStaff">Exam staff reviewer</label><select id="assignStaff"></select><p class="muted" id="assignHelp">The reviewer’s work target will be set to 48 hours after assignment.</p><button id="approveRequest" class="button" type="button">Approve &amp; assign reviewer</button></div>
+        <div class="action-box"><h3>Reject request</h3><label for="rejectRemark">Required remark for student</label><textarea id="rejectRemark" maxlength="500" placeholder="Explain what is incomplete or incorrect."></textarea><button id="rejectRequest" class="button button-danger" type="button" disabled>Reject with remark</button></div>
+      </div>
+      <div id="moderationActions" class="workflow-actions" hidden>
+        <div class="action-box"><h3>Assign moderator (second examiner)</h3><p class="muted" id="moderationSummary"></p><label for="moderatorStaff">Second examiner</label><select id="moderatorStaff"></select><button id="assignModerator" class="button" type="button">Send for moderation</button></div>
+      </div>
+      <div id="reassignActions" class="workflow-actions" hidden>
+        <div class="action-box"><h3>Reassign review</h3><p class="muted">Move this request to another examiner (for example, if it is overdue). A new review target is set.</p><label for="reassignStaff">New examiner</label><select id="reassignStaff"></select><button id="reassignRequest" class="button" type="button">Reassign</button></div>
+      </div>
+      <p id="actionMessage" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="manage-grid" aria-label="Administration">
+      <article class="panel-card">
+        <div class="panel-head"><div><span class="eyebrow">ACCOUNTS</span><h2>Exam staff</h2></div></div>
+        <div class="table-wrap"><table class="compact-table"><thead><tr><th>Name</th><th>Email</th><th>Active work</th><th>Status</th><th></th></tr></thead><tbody id="staffRows"></tbody></table></div>
+        <form id="addStaffForm" class="inline-form">
+          <div><label for="newStaffName">Full name</label><input id="newStaffName" required minlength="2" maxlength="100"></div>
+          <div><label for="newStaffEmail">Email</label><input id="newStaffEmail" type="email" required maxlength="254"></div>
+          <div class="full"><label for="newStaffPassword">Temporary password (min 8 characters)</label><input id="newStaffPassword" type="text" required minlength="8" maxlength="72"></div>
+          <div class="full"><button class="button" type="submit">Add staff member</button></div>
+        </form>
+        <p id="staffMessage" class="message" role="status" aria-live="polite"></p>
+      </article>
+
+
+      <article class="panel-card">
+        <div class="panel-head"><div><span class="eyebrow">VERIFICATION</span><h2>Official results</h2></div></div>
+        <p class="muted">Import the official marks (CSV). When a session is imported, students can only apply for papers that appear in it, and the original marks are filled in automatically for the examiner.</p>
+        <div id="resultSessions" class="small-note">No results imported yet.</div>
+        <form id="resultsForm" class="inline-form">
+          <div class="full"><label for="resultsFile">CSV file — columns: rollNumber, studentName, examSession, subject, paperCode, marks</label><input id="resultsFile" type="file" accept=".csv,text/csv" required></div>
+          <div class="full"><button class="button" type="submit">Import results</button></div>
+        </form>
+        <p class="small-note"><a href="sample-results.csv" download>Download a sample CSV</a></p>
+        <p id="resultsMessage" class="message" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="panel-card notice-card feedback-card" id="feedbackPanel">
+        <div class="panel-head">
+          <div><span class="eyebrow">IMPROVEMENT</span><h2>Student feedback</h2></div>
+          <div class="toolbar">
+            <select id="feedbackFilter" aria-label="Show feedback">
+              <option value="all">All feedback</option>
+              <option value="new">New only</option>
+              <option value="reviewed">Reviewed</option>
+            </select>
+            <button id="refreshFeedback" class="table-button" type="button">Refresh</button>
+          </div>
+        </div>
+        <div class="feedback-summary">
+          <div><span>Total</span><strong id="feedbackTotal">0</strong></div>
+          <div><span>New</span><strong id="feedbackNew">0</strong></div>
+          <div><span>Average rating</span><strong id="feedbackAverage">—</strong></div>
+        </div>
+        <div class="table-wrap"><table class="compact-table"><thead><tr><th>Date</th><th>From</th><th>Topic</th><th>Rating</th><th>Feedback</th><th>Status</th><th></th></tr></thead><tbody id="feedbackRows"></tbody></table></div>
+        <p id="feedbackEmpty" class="empty-state" hidden>No feedback yet. Students can send it from the Feedback section on the home page.</p>
+        <p id="feedbackAdminMessage" class="message" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="panel-card notice-card">
+        <div class="panel-head"><div><span class="eyebrow">NOTICE BOARD</span><h2>Revaluation notices</h2></div></div>
+        <div class="table-wrap"><table class="compact-table"><thead><tr><th>Course</th><th>Sem</th><th>Opens</th><th>Last date</th><th></th></tr></thead><tbody id="noticeAdminRows"></tbody></table></div>
+        <form id="noticeForm" class="inline-form">
+          <div><label for="noticeCourse">Course</label><input id="noticeCourse" required maxlength="60" placeholder="e.g. B.Sc. CS"></div>
+          <div><label for="noticeSemester">Semester</label><input id="noticeSemester" required maxlength="20" placeholder="e.g. Sem 5"></div>
+          <div><label for="noticeStart">Opens on</label><input id="noticeStart" type="date" required></div>
+          <div><label for="noticeEnd">Last date</label><input id="noticeEnd" type="date" required></div>
+          <div class="full"><label for="noticeSession">Exam session</label><input id="noticeSession" maxlength="50" placeholder="e.g. April 2026"></div>
+          <div class="full"><label for="noticeDetails">Details</label><textarea id="noticeDetails" maxlength="1000"></textarea></div>
+          <div class="full"><button class="button" type="submit" id="noticeSubmit">Publish notice</button></div>
+        </form>
+        <p id="noticeMessage" class="message" role="status" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <dialog id="paymentRecordDialog" class="payment-record-dialog" aria-labelledby="paymentRecordTitle">
+      <div class="panel-head"><div><span class="eyebrow">PAYMENT</span><h2 id="paymentRecordTitle">Payment record</h2></div><button id="closePaymentRecord" class="logout-button" type="button" aria-label="Close payment record">Close</button></div>
+      <div id="paymentRecordDetails" class="details-grid"></div>
+      <p class="payment-record-warning" id="paymentRecordNote"></p>
+    </dialog>
+    <dialog id="passwordDialog" class="form-dialog" aria-labelledby="passwordDialogTitle">
+      <form id="passwordForm" method="dialog">
+        <h2 id="passwordDialogTitle">Change password</h2>
+        <label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password" required>
+        <label for="newPassword">New password (min 8 characters)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+        <button class="button" type="submit">Save password</button>
+        <button class="logout-button" type="button" id="cancelPassword">Cancel</button>
+        <p id="passwordMessage" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
+    <p class="footer-note">Uploaded PDFs open in a new tab and are visible only to the administrator, the assigned examiners and the student.</p>
+  </main>
+  <script src="api-client.js"></script>
+  <script src="staff-common.js"></script>
+  <script src="admin-panel.js"></script>
+  <script src="admin-manage.js"></script>
+</body>
+</html>

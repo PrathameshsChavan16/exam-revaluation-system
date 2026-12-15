@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin &amp; Staff Sign-in | Exam Revaluation System</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-visual">
+      <a class="brand" href="index.html"><span class="brand-mark">ER</span><span><strong>Exam Revaluation</strong><small>Review workspace</small></span></a>
+      <div class="visual-copy">
+        <span class="eyebrow">STAFF PORTAL</span>
+        <h1>Review requests.<br><span>Keep work moving.</span></h1>
+        <p>Verify student requests, assign examiners and record revaluation marks.</p>
+      </div>
+      <div class="visual-foot">EXAM REVALUATION SYSTEM</div>
+    </section>
+    <section class="auth-form-panel">
+      <a class="back-link" href="login.html">← Student sign-in</a>
+      <span class="eyebrow">SECURE WORKSPACE</span>
+      <h2>Admin &amp; staff sign-in</h2>
+      <p class="muted">Choose your role and sign in with your college account.</p>
+      
+      <div class="role-switch" role="group" aria-label="Choose role">
+        <button type="button" class="role-button active" data-role="admin" aria-pressed="true">Administrator</button>
+        <button type="button" class="role-button" data-role="staff" aria-pressed="false">Exam staff</button>
+      </div>
+      <form id="staffLoginForm">
+        <label for="staffEmail">Email</label>
+        <input id="staffEmail" type="email" autocomplete="username" required>
+        <label for="staffPassword">Password</label>
+        <input id="staffPassword" type="password" autocomplete="current-password" required>
+        <button class="button button-primary full-width" type="submit">Sign in</button>
+        <p id="loginMessage" class="form-message" role="alert" aria-live="polite"></p>
+      </form>
+      <p class="auth-footnote">Accounts are created by the administrator. Forgot your password? Ask the administrator to set a temporary one.</p>
+    </section>
+  </main>
+  <script src="api-client.js"></script>
+  <script src="admin-login.js"></script>
+</body>
+</html>

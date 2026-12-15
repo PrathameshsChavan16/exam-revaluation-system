@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete a demonstration examination revaluation application form.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Revaluation Application | Exam Revaluation System</title>
+  <link rel="stylesheet" href="apply.css">
+</head>
+<body>
+  <header class="apply-header">
+    <a class="brand" href="index.html" aria-label="Return to Exam Revaluation home">
+      <span class="brand-mark" aria-hidden="true">ER</span>
+      <span class="brand-copy"><strong>Exam Revaluation</strong><small>Student Services Portal</small></span>
+    </a>
+    <a class="back-link" href="student-dashboard.html">Back to my dashboard</a>
+  </header>
+
+  <main class="apply-main">
+    <div class="page-heading">
+      <span class="section-kicker">STUDENT SERVICE</span>
+      <h1>Revaluation application</h1>
+      <p>Enter your examination details, upload the supporting documents as PDF files and pay the revaluation fee.</p>
+    </div>
+
+    <div class="demo-warning" role="note" id="applyNotice">
+      <strong>Before you apply</strong>
+      Your roll number must match your account. If the exam cell has published official results for the session, your paper is checked against them. Uploaded PDFs are stored securely and are visible only to you, the exam cell and your examiner.
+    </div>
+
+    <form id="applicationForm" class="application-form">
+      <fieldset class="form-section">
+        <legend><span>01</span> Student information</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label for="studentName">Student name</label>
+            <input id="studentName" name="studentName" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="rollNumber">Roll number / student ID</label>
+            <input id="rollNumber" name="rollNumber" type="text" maxlength="40" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="Enter a 10-digit mobile number" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend><span>02</span> Examination information</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label for="course">Course</label>
+            <select id="course" name="course" required>
+              <option value="">Select course</option>
+              <option>B.Sc. IT</option><option>B.Com</option><option>BA</option><option>B.Sc. CS</option>
+              <option>MBA</option><option>M.Com</option><option>B.Tech</option><option>BCA</option>
+              <option>MCA</option><option>BBA</option><option>M.Sc.</option><option>Ph.D.</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="semester">Semester</label>
+            <select id="semester" name="semester" required>
+              <option value="">Select semester</option>
+              <option>Semester 1</option><option>Semester 2</option><option>Semester 3</option>
+              <option>Semester 4</option><option>Semester 5</option><option>Semester 6</option>
+              <option>Semester 7</option><option>Semester 8</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="examSession">Examination session</label>
+            <input id="examSession" name="examSession" type="text" maxlength="50" placeholder="e.g. April 2026" required>
+          </div>
+          <div class="field">
+            <label for="subject">Subject name</label>
+            <input id="subject" name="subject" type="text" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="paperCode">Paper code <span class="optional">(if applicable)</span></label>
+            <input id="paperCode" name="paperCode" type="text" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="paperCount">Number of papers for revaluation</label>
+            <select id="paperCount" name="paperCount" required>
+              <option value="1" selected>1 paper</option>
+              <option value="2">2 papers</option>
+              <option value="3">3 papers</option>
+              <option value="4">4 papers</option>
+              <option value="5">5 papers</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="reason">Reason for requesting revaluation</label>
+            <textarea id="reason" name="reason" rows="4" maxlength="1000" placeholder="Briefly describe why you are requesting revaluation." required></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend><span>03</span> Supporting documents</legend>
+        <p class="section-help">PDF files only, maximum 5 MB each. The files are uploaded with your application and can be opened by the exam cell and your examiner.</p>
+        <div class="field-grid">
+          <div class="field">
+            <label for="studentIdDocument">Student ID card <span class="required-label">Required</span></label>
+            <input id="studentIdDocument" name="studentIdDocument" type="file" accept=".pdf,application/pdf" required>
+          </div>
+          <div class="field">
+            <label for="marksheet">Marksheet / result copy <span class="required-label">Required</span></label>
+            <input id="marksheet" name="marksheet" type="file" accept=".pdf,application/pdf" required>
+          </div>
+          <div class="field">
+            <label for="admitCard">Exam admit card / hall ticket <span class="required-label">Required</span></label>
+            <input id="admitCard" name="admitCard" type="file" accept=".pdf,application/pdf" required>
+          </div>
+          <div class="field">
+            <label for="feeReceipt">Revaluation fee receipt <span class="optional">Optional</span></label>
+            <input id="feeReceipt" name="feeReceipt" type="file" accept=".pdf,application/pdf">
+          </div>
+        </div>
+        <p id="fileMessage" class="form-message" role="alert" aria-live="polite"></p>
+        <ul id="fileList" class="file-list" aria-label="Selected document names"></ul>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend><span>04</span> Payment mode</legend>
+        <p class="section-help" id="feeHelp">Fee: ₹<span class="fee-per-paper">350</span> per paper. Submit the application to lock it; the secure checkout opens in a new tab.</p>
+        <div class="fee-summary" aria-live="polite">
+          <span><span id="feePaperCount">1 paper</span> × ₹<span class="fee-per-paper">350</span></span>
+          <strong>Total: <span id="feeTotal">₹350</span></strong>
+        </div>
+        <div class="field">
+          <label for="paymentMode">Preferred payment mode</label>
+          <select id="paymentMode" name="paymentMode" required>
+            <option value="">Select a mode</option>
+            <option>UPI</option>
+            <option>Debit / credit card</option>
+            <option>Net banking</option>
+            <option>Mobile wallet</option>
+          </select>
+        </div>
+        <div class="demo-checkout-start">
+          <p id="paymentStatus" class="payment-status" role="status" aria-live="polite">After submission, this application will be locked and checkout will open in a new tab.</p>
+        </div>
+      </fieldset>
+
+      <label class="consent">
+        <input id="demoConsent" name="demoConsent" type="checkbox" required>
+        <span>I confirm that the details and documents are correct and belong to me. I understand that the fee is for revaluation and the marks may increase, decrease or stay the same.</span>
+      </label>
+
+      <div class="form-actions">
+        <button class="button button-primary" type="submit">Submit &amp; continue to payment</button>
+        <a class="button button-secondary" href="index.html#notices">Check notices</a>
+      </div>
+      <p id="submissionMessage" class="submission-message" role="status" aria-live="polite"></p>
+      <p id="signedInAs" class="submission-message" role="status" aria-live="polite"></p>
+    </form>
+
+    <p id="applicationLockedMessage" class="application-locked-message" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <footer class="apply-footer">Exam Revaluation System</footer>
+  <script src="auth.js"></script>
+  <script src="api-client.js"></script>
+  <script src="apply.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fee Payment | Exam Revaluation System</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+  <header class="payment-header">
+    <a class="brand" href="index.html" aria-label="Exam Revaluation home">
+      <span class="brand-mark" aria-hidden="true">ER</span>
+      <span><strong>Exam Revaluation</strong><small>Revaluation fee payment</small></span>
+    </a>
+    <span class="demo-chip" id="modeChip">SECURE CHECKOUT</span>
+  </header>
+
+  <main class="payment-main">
+    <section id="checkoutCard" class="payment-card">
+      <span class="eyebrow" id="checkoutEyebrow">STEP 2 OF 2 · PAYMENT</span>
+      <h1>Pay the revaluation fee</h1>
+      <p class="warning" id="modeNotice" hidden></p>
+
+      <dl class="order-summary">
+        <div><dt>Preferred payment method</dt><dd id="paymentMethod">—</dd></div>
+        <div><dt>Revaluation papers</dt><dd id="paperCount">—</dd></div>
+        <div><dt>Fee per paper</dt><dd id="feePerPaper">—</dd></div>
+        <div class="order-total"><dt>Total payable</dt><dd id="totalAmount">—</dd></div>
+      </dl>
+      <section class="application-summary" aria-labelledby="checkoutApplicationTitle">
+        <h2 id="checkoutApplicationTitle">Your application</h2>
+        <p id="applicationTransferStatus" role="status" aria-live="polite">Loading your application…</p>
+        <dl id="checkoutApplicationDetails" class="application-details" hidden></dl>
+      </section>
+
+      <button id="payButton" class="button button-primary" type="button" disabled>Loading…</button>
+
+      <div id="verificationPanel" class="verification-panel" hidden>
+        <p class="fixed-code">Test mode: enter the code <strong>123456</strong> to complete the payment.</p>
+        <label for="demoCode">Enter the six-digit test code</label>
+        <div class="code-entry">
+          <input id="demoCode" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="123456" aria-describedby="codeMessage">
+          <button id="verifyCode" class="button button-primary" type="button">Confirm payment</button>
+        </div>
+      </div>
+      <p id="codeMessage" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="paymentReceipt" class="payment-card payment-receipt" aria-labelledby="receiptTitle" hidden>
+      <p class="receipt-stamp" id="receiptStamp">PAYMENT RECEIPT</p>
+      <span class="eyebrow">APPLICATION SUBMITTED</span>
+      <h1 id="receiptTitle">Payment receipt</h1>
+      <p class="success-message" id="receiptMessage">Your fee has been received and the application is with the exam cell.</p>
+      <section class="application-summary receipt-application-summary" aria-labelledby="receiptApplicationTitle">
+        <h2 id="receiptApplicationTitle">Submitted application</h2>
+        <dl id="receiptApplicationDetails" class="application-details"></dl>
+      </section>
+
+      <dl class="order-summary receipt-summary">
+        <div><dt>Payment status</dt><dd id="receiptStatus">Paid</dd></div>
+        <div><dt>Payment provider</dt><dd id="receiptProvider"></dd></div>
+        <div><dt>Revaluation papers</dt><dd id="receiptPaperCount"></dd></div>
+        <div class="order-total"><dt>Amount paid</dt><dd id="receiptTotal"></dd></div>
+        <div><dt>Transaction reference</dt><dd id="transactionId"></dd></div>
+        <div><dt>Transaction time</dt><dd id="transactionTime"></dd></div>
+      </dl>
+
+      <div class="receipt-actions">
+        <button id="downloadReceipt" class="button button-secondary" type="button">Download receipt</button>
+        <button id="printReceipt" class="button button-primary" type="button">Print / save as PDF</button>
+        <a class="button button-secondary" href="student-dashboard.html">Track application</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="paymentSuccessDialog" class="success-dialog" aria-labelledby="paymentSuccessTitle">
+    <div class="success-animation" aria-hidden="true"><span>✓</span></div>
+    <span class="eyebrow">PAYMENT SUCCESSFUL</span>
+    <h2 id="paymentSuccessTitle">Application submitted</h2>
+    <p>We have emailed you a confirmation. You can track the status from your account.</p>
+    <button id="viewReceipt" class="button button-primary" type="button">View receipt</button>
+  </dialog>
+
+  <footer>Exam Revaluation System</footer>
+  <script src="api-client.js"></script>
+  <script src="payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sample Revaluation Notice | Demonstration Only</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 16px; color: #20242c; background: #eef0f4; font-family: Arial, sans-serif; line-height: 1.6; }
+    .toolbar { width: min(850px, 100%); margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .toolbar a, .toolbar button, .toolbar select { padding: 10px 14px; border: 1px solid #d4d8e0; border-radius: 7px; color: #222; background: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+    .toolbar-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .toolbar label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .notice { position: relative; width: min(850px, 100%); min-height: 1000px; margin: auto; padding: 46px 56px; overflow: hidden; background: #fff; border: 1px solid #d9dce3; box-shadow: 0 12px 40px rgba(24,32,48,.12); }
+    .demo-banner { margin: 0 0 28px; padding: 13px; border: 3px solid #a32020; color: #a32020; text-align: center; font-size: 19px; font-weight: 800; letter-spacing: 1px; }
+    .demo-note { margin: 0 0 26px; padding: 12px 14px; background: #fff5dd; border-left: 4px solid #b78316; font-size: 13px; }
+    .institution { text-align: center; }
+    .institution h1 { margin: 0; font-size: 23px; text-transform: uppercase; }
+    .institution p { margin: 4px 0; color: #545b68; }
+    .rule { margin: 24px 0; border: 0; border-top: 1px solid #c9cdd5; }
+    .notice-title { margin: 28px 0 20px; text-align: center; font-size: 20px; text-transform: uppercase; }
+    .metadata { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+    .notice-copy { margin-top: 25px; }
+    .notice-copy p { margin: 14px 0; }
+    .notice-copy ol { padding-left: 24px; }
+    .notice-copy li { margin: 10px 0; }
+    .placeholders { margin: 22px 0; padding: 15px 18px; background: #f4f5f8; border: 1px solid #e0e3e9; }
+    .placeholders p { margin: 5px 0; }
+    .signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; margin-top: 96px; }
+    .signature { padding-top: 12px; border-top: 1px solid #333; text-align: center; font-size: 14px; }
+    .signature-principal { grid-column: 2; }
+    .signature strong, .signature span { display: block; }
+    .signature span { color: #596171; }
+    .footer-warning { margin-top: 52px; padding-top: 14px; border-top: 1px solid #d5d8df; color: #a32020; text-align: center; font-size: 12px; font-weight: 700; }
+    @media (max-width: 600px) {
+      body { padding: 12px 8px; }
+      .notice { min-height: auto; padding: 26px 20px; }
+      .institution h1 { font-size: 19px; }
+      .signatures { gap: 24px; margin-top: 72px; }
+    }
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { padding: 0; background: #fff; }
+      .toolbar { display: none; }
+      .notice { width: 100%; min-height: 0; padding: 0; border: 0; box-shadow: none; }
+      .demo-banner, .demo-note, .footer-warning { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html#notices">← Back to notices</a>
+    <label for="courseSelect">Course / semester
+      <select id="courseSelect" aria-label="Choose course and semester"></select>
+    </label>
+    <div class="toolbar-actions">
+      <button id="downloadNotice" type="button">Download notice</button>
+      <button id="printNotice" type="button">Print / save PDF</button>
+    </div>
+  </div>
+  <main class="notice">
+    <p class="demo-banner">FICTIONAL SAMPLE — NOT AN OFFICIAL NOTICE</p>
+    <p class="demo-note"><strong>For project demonstration only.</strong> This mock notice is not issued or approved by any college or examination authority. Replace placeholders only with verified information and obtain institutional approval before publishing a real notice.</p>
+
+    <header class="institution">
+      <h1>[Sample College Name]</h1>
+      <p>[College address — placeholder]</p>
+      <p>Examination Cell</p>
+    </header>
+    <hr class="rule">
+
+    <h2 class="notice-title">Examination Revaluation — Sample Notice</h2>
+    <div class="metadata">
+      <span><strong>Notice reference:</strong> DEMO-REVAL-001</span>
+      <span><strong>Sample generated:</strong> 25 Oct 2026</span>
+    </div>
+
+    <div class="notice-copy">
+      <p><strong>To:</strong> Students of <strong id="courseName"></strong></p>
+      <p>Students who wish to request revaluation of their examination answer papers may apply according to the institution's approved rules and the verified schedule published by the Examination Cell.</p>
+      <ol>
+        <li>Confirm that your course, semester, examination session, and subject are eligible.</li>
+        <li>Submit the application using the official process and provide only the required information.</li>
+        <li>Complete any applicable fee or document requirements using institution-approved channels.</li>
+        <li>Keep the application acknowledgement and check status through the official student portal.</li>
+      </ol>
+    </div>
+
+    <div class="placeholders">
+      <p><strong>Semester:</strong> <span id="semester"></span></p>
+      <p><strong>Application opens:</strong> <span id="startDate"></span></p>
+      <p><strong>Application deadline:</strong> <span id="endDate"></span></p>
+      <p><strong>Date status:</strong> <span id="dateStatus"></span></p>
+      <p><strong>Application instructions:</strong> Refer to the current official college notice.</p>
+      <p><strong>Contact:</strong> [College Examination Cell — placeholder]</p>
+    </div>
+
+    <p>Please refer to the current official institutional notice for authoritative dates, eligibility, fees, and procedures. Dates above are copied from this website's sample notice table and are not confirmation of an official application window.</p>
+
+    <div class="signatures">
+      <div class="signature"><strong>Faculty In-charge, Examinations</strong><span>Signature: __________________________</span></div>
+      <div class="signature signature-principal"><strong>Principal</strong><span>Signature / approval: __________________</span></div>
+    </div>
+    <p class="footer-warning">DEMONSTRATION DOCUMENT ONLY · NO REAL SIGNATURES · NOT VALID FOR OFFICIAL USE</p>
+  </main>
+  <script src="notice.js"></script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | ERS</title>
+
+    <link rel="stylesheet" href="register.css">
+</head>
+
+<body>
+
+    <main class="registration-container">
+
+        <!-- LEFT PANEL -->
+        <section class="registration-visual">
+
+            <div class="register-orb orb-a"></div>
+            <div class="register-orb orb-b"></div>
+
+            <a class="register-brand" href="index.html" aria-label="ERS home">
+                <span class="register-logo">✦</span>
+
+                <div>
+                    <h2>ERS</h2>
+                    <p>EXAM REVALUATION SYSTEM</p>
+                </div>
+            </a>
+
+            <div class="registration-promo">
+
+                <span class="registration-tag">
+                    STUDENT PORTAL
+                </span>
+
+                <h1>
+                    Begin Your
+                    <span>Journey.</span>
+                </h1>
+
+                <p>
+                    Create your student account to apply for
+                    examination revaluation and track your
+                    applications online.
+                </p>
+
+                <div class="registration-line"></div>
+
+                <div class="registration-benefit">
+                    <span>✓</span>
+                    Manage your applications online
+                </div>
+
+                <div class="registration-benefit">
+                    <span>✓</span>
+                    Track application progress
+                </div>
+
+                <div class="registration-benefit">
+                    <span>✓</span>
+                    Receive examination updates
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT PANEL -->
+        <section class="registration-form-panel">
+
+            <div class="registration-form-content">
+
+                <div class="registration-heading">
+
+                    <h2>Create Account</h2>
+
+                    <p>
+                        Enter your details to register as a student.
+                    </p>
+                    <p id="authModeNotice" class="registration-storage-note" role="note" hidden>
+                    </p>
+
+                </div>
+
+
+                <form id="registrationForm">
+
+                    <!-- PERSONAL INFORMATION -->
+                    <h3 class="form-section-title">
+                        Personal Information
+                    </h3>
+
+                    <div class="registration-field">
+
+                        <label for="fullName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="registration-field">
+
+                        <label for="studentId">
+                            Student ID / Roll Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentId"
+                            name="studentId"
+                            placeholder="Enter your student ID"
+                            autocomplete="off"
+                            maxlength="40"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="registration-field">
+
+                        <label for="registerEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            maxlength="254"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="registration-field">
+
+                        <label for="mobile">
+                            Mobile Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="mobile"
+                            name="mobile"
+                            placeholder="Enter your mobile number"
+                            autocomplete="tel"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            inputmode="numeric"
+                            title="Enter a 10-digit mobile number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- ACADEMIC INFORMATION -->
+                    <h3 class="form-section-title">
+                        Academic Information
+                    </h3>
+
+
+                    <div class="registration-field">
+
+                        <label for="course">
+                            Course
+                        </label>
+
+                        <select id="course" name="course" required>
+
+                            <option value="">
+                                Select your course
+                            </option>
+
+                            <optgroup label="Undergraduate">
+                                <option value="BSc Computer Science">
+                                    B.Sc. Computer Science
+                                </option>
+
+                                <option value="BSc Information Technology">
+                                    B.Sc. Information Technology
+                                </option>
+
+                                <option value="BCom">
+                                    B.Com.
+                                </option>
+
+                                <option value="BA">
+                                    B.A.
+                                </option>
+                            </optgroup>
+
+                            <optgroup label="Master's">
+                                <option value="MSc Computer Science">
+                                    M.Sc. Computer Science
+                                </option>
+
+                                <option value="MSc Information Technology">
+                                    M.Sc. Information Technology
+                                </option>
+
+                                <option value="MSc Data Science">
+                                    M.Sc. Data Science
+                                </option>
+
+                                <option value="MSc Mathematics">
+                                    M.Sc. Mathematics
+                                </option>
+
+                                <option value="MCom">
+                                    M.Com.
+                                </option>
+
+                                <option value="MA English">
+                                    M.A. English
+                                </option>
+
+                                <option value="MA Economics">
+                                    M.A. Economics
+                                </option>
+
+                                <option value="MBA">
+                                    MBA
+                                </option>
+
+                                <option value="MCA">
+                                    MCA
+                                </option>
+                            </optgroup>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="registration-field">
+
+                        <label for="semester">
+                            Current Semester
+                        </label>
+
+                        <select
+                            id="semester"
+                            name="semester"
+                            required
+                        >
+
+                            <option value="">
+                                Select semester
+                            </option>
+
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ACCOUNT SECURITY -->
+                    <h3 class="form-section-title">
+                        Account Security
+                    </h3>
+
+
+                    <div class="registration-field">
+
+                        <label for="registerPassword">
+                            Create Password
+                        </label>
+
+                        <div class="register-password-wrapper">
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                name="password"
+                                placeholder="Create a strong password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                maxlength="72"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="register-password-toggle"
+                                data-target="registerPassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                        <small class="field-hint">
+                            Use 8 to 72 characters.
+                        </small>
+
+                    </div>
+
+
+                    <div class="registration-field">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="register-password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Enter your password again"
+                                autocomplete="new-password"
+                                minlength="8"
+                                maxlength="72"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="register-password-toggle"
+                                data-target="confirmPassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TERMS -->
+                    <label class="terms-label">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required
+                        >
+
+                        <span>
+                            I confirm that these details are correct and that this is my own account.
+                        </span>
+
+                    </label>
+
+
+                    <p
+                        id="registrationMessage"
+                        class="registration-message"
+                        role="alert"
+                        aria-live="assertive"
+                    ></p>
+
+
+                    <button
+                        type="submit"
+                        class="create-account-button"
+                    >
+                        Create Student Account
+                        <span>→</span>
+                    </button>
+
+
+                    <p class="registration-bottom">
+                        Already have an account?
+                        <a id="signInLink" href="login.html">Sign in</a>
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <footer class="registration-footer">
+                © 2026 Exam Revaluation System
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <script src="auth.js"></script>
+    <script src="register.js"></script>
+
+</body>
+</html>

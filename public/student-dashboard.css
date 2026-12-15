@@ -1,0 +1,221 @@
+/* Student dashboard — extra styles on top of admin.css */
+
+.student-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.student-stats {
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.profile-head h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex: 0 0 64px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #d4b4ff, #7d5ae5);
+  font: 800 20px Manrope, sans-serif;
+}
+
+.avatar img,
+.header-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.header-avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #d4b4ff, #7d5ae5);
+  font: 800 14px Manrope, sans-serif;
+  overflow: hidden;
+}
+
+.header-home {
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.header-home:hover { color: var(--text); }
+
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.photo-actions .table-button { font-size: 11px; }
+
+.photo-message {
+  margin: 4px 0 0;
+  min-height: 1em;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* email verification box */
+.verify-card {
+  flex-direction: column;
+  align-items: stretch;
+  border-color: rgba(245, 217, 157, 0.45);
+  color: var(--amber);
+  background: rgba(245, 199, 107, 0.06);
+}
+
+.verify-card span {
+  display: block;
+  color: #e9dcc0;
+}
+
+.verify-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.verify-row input {
+  flex: 1 1 160px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid rgba(245, 217, 157, 0.45);
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 16px;
+  letter-spacing: 5px;
+}
+
+.verify-message {
+  margin: 0;
+  min-height: 1em;
+}
+
+/* application details */
+.detail-panel {
+  margin-top: 20px;
+}
+
+.sub-heading {
+  margin: 20px 0 0;
+  font-size: 14px;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.detail-actions .button,
+.detail-actions .logout-button {
+  min-height: 40px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.row-actions a {
+  text-decoration: none;
+}
+
+tr.selected td {
+  background: rgba(154, 122, 240, 0.08);
+}
+
+.result-up { color: var(--green); font-weight: 700; }
+.result-down { color: var(--red); font-weight: 700; }
+.result-same { color: var(--muted); font-weight: 700; }
+
+/* progress timeline */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 6px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.12);
+  font-size: 11px;
+}
+
+.timeline li strong {
+  display: block;
+  font-size: 12px;
+}
+
+.timeline li.done {
+  border-color: rgba(158, 230, 192, 0.35);
+  color: #cfeedd;
+  background: rgba(158, 230, 192, 0.06);
+}
+
+.timeline li.done strong::before { content: "✓ "; color: var(--green); }
+
+.timeline li.current {
+  border-color: rgba(167, 139, 250, 0.55);
+  color: #e4d7ff;
+  background: rgba(154, 122, 240, 0.12);
+}
+
+.timeline li.current strong::before { content: "● "; color: var(--purple); }
+
+.timeline li.stopped {
+  border-color: rgba(255, 120, 120, 0.4);
+  color: #ffd0d0;
+  background: rgba(255, 120, 120, 0.08);
+}
+
+.timeline li.stopped strong::before { content: "✕ "; color: var(--red); }
+
+#applicationRows tr { cursor: pointer; }
+
+@media (max-width: 800px) {
+  .student-top { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .student-table { min-width: 0; }
+  .student-table .hide-sm { display: none; }
+  .student-table td, .student-table th { padding: 10px 6px; }
+}
+
+#newApplication.is-disabled { opacity: 0.55; }
